@@ -1,0 +1,119 @@
+using System.Linq.Expressions;
+using System.Net.Quic;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
+using static firstpro.Program;
+
+namespace firstpro
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+      {
+            List<Toolvehical> vehicals = new List<Toolvehical>();
+            Car car1 = new Car(1, "234", "2009", "honda", 20000);
+            car1.PayTax();
+            Bike Bike1 = new Bike(1, "234", "2009", "honda", 20000);
+            Bike1.PayTax();
+            HeavyVehicle HeavyVehicle1 = new HeavyVehicle(1, "234", "2009", "honda", 20000);
+            HeavyVehicle1.PayTax();
+
+            vehicals.Add(car1);
+            vehicals.Add(Bike1);
+            vehicals.Add(HeavyVehicle1);
+
+            HeavyVehicle1.PassWithoutPaying();
+
+            Console.WriteLine("===== TOOL VEHICLE TAX REPORT =====");
+            Console.WriteLine($"Total Vehicles: {Toolvehical.TotalVehicles}");
+            Console.WriteLine($"Tax Paying Vehicles: {Toolvehical.TotalTaxPayingVehicles}");
+            Console.WriteLine($"Non Tax Paying Vehicles: {Toolvehical.TotalNonTaxPayingVehicles}");
+            Console.WriteLine($"Total Tax Collected: ${Toolvehical.TotalTaxCollected}");
+            Console.WriteLine("==================================");
+        }
+    
+
+            public abstract class Toolvehical
+        {
+            public int VehicleID;
+            public string RegNo;
+            public string Model;
+            public string Brand;
+            public decimal BasePrice;
+            public string VehicleType;
+
+            public static int TotalVehicles = 0;
+            public static int TotalTaxPayingVehicles = 0;
+            public static int TotalNonTaxPayingVehicles = 0;
+            public static decimal TotalTaxCollected = 0;
+
+            public Toolvehical(int id, string regNo, string model, string brand, decimal basePrice, string vehicleType)
+            {
+                this.VehicleID = id;
+                this.RegNo = regNo;
+                this.Model = model;
+                this.Brand = brand;
+                this.BasePrice = basePrice;
+                this.VehicleType = vehicleType;
+
+                TotalVehicles++;
+            }
+            public abstract void PayTax();
+            public void PassWithoutPaying()
+            {
+                TotalNonTaxPayingVehicles++;
+                Console.WriteLine($"{VehicleType} without pay tax");
+            }
+        }
+
+        class Car : Toolvehical
+        {
+            public Car(int id, string regNo, string model, string brand, decimal basePrice) : base(id, regNo, model, brand, basePrice, "Car")
+            {
+
+            }
+
+            public override void PayTax()
+            {
+                TotalTaxCollected += 2;
+                TotalTaxPayingVehicles++;
+                Console.WriteLine($" {Model} car pay tax: $2");
+            }
+        }
+
+        class Bike : Toolvehical
+        {
+            public Bike(int id, string regNo, string model, string brand, decimal basePrice) : base(id, regNo, model, brand, basePrice, "Bike")
+            {
+
+            }
+
+            public override void PayTax()
+            {
+                TotalTaxCollected += 1;
+                TotalTaxPayingVehicles++;
+                Console.WriteLine("Bike pay tax: $1");
+            }
+        }
+
+        class HeavyVehicle : Toolvehical
+        {
+            public HeavyVehicle(int id, string regNo, string model, string brand, decimal basePrice) : base(id, regNo, model, brand, basePrice, "HeavyVehicle")
+            {
+
+            }
+
+            public override void PayTax()
+            {
+                TotalTaxCollected += 4;
+                TotalTaxPayingVehicles++;
+                Console.WriteLine("HeavyVehicle pay tax: $4");
+            }
+        }
+
+
+    }
+}
+    
+
+
